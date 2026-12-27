@@ -1,0 +1,68 @@
+Certificate SHA-256 e985428a16223275faf7219a88f86d4f203e60e23f2177de0df0abe2ace4027b
+
+--- verify.py ---
+Four selected tensor rows and 12 shifted matrices checked.
+All 18 scalar Bernstein coefficients exceed 2*10^74.
+Side 0 block sizes [2, 1, 6, 12, 3, 4, 23, 22, 2, 9, 8, 16, 17, 12, 5, 6, 5, 4, 17, 27, 26, 11, 11]
+Side 1 block sizes [5, 3, 6, 21, 3, 10, 22, 21, 2, 9, 7, 21, 20, 14, 4, 8, 6, 5, 15, 22, 21, 7, 7]
+Positive definite control matrices: 138
+Expanded vector fields: 259
+Contractions before using trace and product rules: 1002
+Counts by (number of U, number of W): [((0, 0), 526), ((0, 1), 58), ((1, 0), 353), ((2, 0), 65)]
+Laurent monomials before substitutions: 8305
+PASS: every Laurent coefficient of every contraction is zero.
+
+--- integer_check.py ---
+Integer squares completed for 138 control matrices.
+All four norm differences vanish. The 12 shifted controls are positive definite.
+Distinct scalar path diagrams before substitution: 1002
+Nonzero monomials before substitution: 8305
+Nonzero path diagrams at the end: 0
+PASS: the integer expansion of 20 times the residual vanishes.
+
+--- geometry_check.py ---
+PASS Simons equation | free slots 2 | terms 9
+PASS J=2D | free slots 4 | terms 36
+PASS K=20E | free slots 5 | terms 482
+PASS B with trace | free slots 2 | terms 25
+PASS B with a | free slots 2 | terms 29
+PASS B with T | free slots 1 | terms 25
+PASS B with B | free slots 0 | terms 611
+PASS C with trace | free slots 3 | terms 531
+PASS C with a | free slots 3 | terms 638
+PASS C with T | free slots 2 | terms 1184
+PASS: all open-index checks over Q[t,u,u^(-1)] are exact.
+
+--- compare_expansions.py ---
+Scalar term and 46 individual block expansions agree.
+All 259 individual field expansions agree.
+Diagrams counted with separate summands: 12427
+Coefficients counted with separate summands: 74582
+Distinct diagrams in the union: 1151
+Every single diagram has the same reduced expression.
+
+--- low_order.py ---
+PASS Y | contraction types before substitution: 24
+PASS YR | contraction types before substitution: 16
+PASS X | contraction types before substitution: 15
+
+--- audit.py ---
+All 138 control matrices exceed 10^60 I in reverse Schur tests.
+All 18 scalar control values exceed 10^74.
+All 259 endpoint tensors vanish component by component for m = 1
+All 259 endpoint tensors vanish component by component for m = 2
+The first two divergences agree with the hand formulas.
+Rejected deliberate change: negative control value
+Rejected deliberate change: negative diagonal
+Rejected deliberate change: one unit in a large positive integer
+Rejected deliberate change: one unit in a divergence coefficient
+Rejected deliberate change: one unit in a matrix off-diagonal
+Additional checks passed.
+
+--- orbit_test.py ---
+E0 = 1130161048895903555645315076538410448228120426094894295289050360790056801108974320/3
+E1 = 269378330167970740205360208081726081541774258472065630348490057533815629097561790/3
+P  = -26323864112010297411937122105753061030511696103315886947545065327397142359363580
+S=3n orbit: -3 E0 + 12 E1 - 2 P = 0 exactly.
+
+PASS: all seven checks completed.

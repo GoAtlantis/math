@@ -1,0 +1,1209 @@
+% Compile twice with pdfLaTeX. No external bibliography or figure files.
+\documentclass[11pt,a4paper,reqno]{amsart}
+% Permit identical builds of the same source in different directories.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,booktabs,microtype}
+\usepackage[a4paper,textwidth=145mm,textheight=226mm,centering,headsep=6mm]{geometry}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={The second gap for closed minimal hypersurfaces in the unit sphere},
+pdfsubject={Minimal hypersurfaces with constant scalar curvature}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\SO}{SO}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ct}{\mathbin{\lrcorner}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\Bern}{\mathsf{b}}
+\newcommand{\fn}[1]{\texttt{#1}}
+\newcommand{\sphere}{\mathbb S}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{N}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dd}{\,d\mu}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title[The second gap for minimal hypersurfaces]{The second gap for closed minimal\\
+hypersurfaces in the unit sphere}
+% Add author information here only with the authors' approval.
+\author{Ye Zhu}
+\address{Ye Zhu: School of Mathematical Sciences, Zhejiang University, Hangzhou 310058, China.}
+\email{ye.zhu@zju.edu.cn}
+\date{}
+\subjclass[2020]{Primary 53C42; Secondary 53C24, 53C40}
+\keywords{Minimal hypersurface, constant scalar curvature, Chern's conjecture,
+second gap, divergence identity}
+\begin{document}
+\begin{abstract}
+Let $M^n$ be a closed minimally immersed hypersurface in the unit sphere,
+and suppose that the squared norm $S$ of its second fundamental form is
+constant. We prove that $S>n$ implies $S\ge 2n$. In the case of equality
+the shape operator satisfies $A^3=3A$. The proof uses a divergence
+inequality which controls both the cubic trace and its gradient. The
+verification of one polynomial identity and a finite collection of
+matrix inequalities is computer-assisted. The integer coefficients and
+the verification programs accompany the paper.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{intro}
+
+Let $x:M^n\to\sphere^{n+1}(1)$ be a minimal immersion and let $A$ denote
+the shape operator with respect to a local unit normal. By the Gauss
+equation, the scalar curvature of $M$ is $n(n-1)-S$, where $S=|A|^2$.
+In particular, constancy of the scalar curvature is equivalent to
+constancy of $S$.
+
+For closed minimal hypersurfaces of fixed dimension, Chern's problem
+asks whether the set of constant values of $S$ is discrete and how
+small a value strictly greater than $n$ can be
+\cite{Chern,CDK,GT}. Simons' formula \cite{Simons} gives
+\[
+ \tfrac12\Delta S=|\nabla A|^2+S(n-S).
+\]
+It excludes the interval $(0,n)$ for constant $S$. The case $S=n$
+is characterized by the minimal Clifford hypersurfaces
+\cite{CDK,Lawson}. The next interval is the subject of this paper.
+
+\begin{theorem}\label{main}
+Let $M^n$, $n\ge2$, be a closed manifold and let
+$x:M^n\to \sphere^{n+1}(1)$ be a smooth minimal immersion with
+$S=|A|^2$ constant. If $S>n$, then $S\ge 2n$.
+If $S=2n$, the principal curvatures are $-\sqrt3,0,\sqrt3$, each with
+multiplicity $m=n/3$, where $m\in\{1,2,4,8\}$.
+\end{theorem}
+
+Here and throughout, closed means compact without boundary. We impose
+no orientability or embeddedness assumption. The equality case is
+locally isoparametric. By Cartan's classification
+\cite{Cartan,Cecil}, it is locally congruent to a minimal Cartan
+hypersurface with three principal curvatures.
+The factor $2$ in the theorem is sharp already for $n=3$.
+We make no assertion about the full set of values above $2n$.
+
+Peng and Terng \cite{PT} obtained a gap above $n$ depending on
+the dimension and the sharp gap for $n=3$. Recent work of
+Li, Xu, Xu and Zhao \cite{LXXZ} gives $S>8n/5$ for complete minimal
+hypersurfaces of dimension $n\ge4$ with constant $S>n$.
+Under the additional assumption that $\tr A^3$ is constant, the sharp
+second gap and the equality case were obtained by Guan \cite{Guan}
+and by Ge, Tan, Yan and Zhang \cite{GTYZ}. A related use of exact
+certificates in dimension four is described by Yu \cite{Yu}.
+
+We describe the main point of the proof. Dilate the immersion by
+$\sqrt S$, and denote the rescaled shape operator by $a$. Then
+$|a|^2=1$. Set
+\[
+ t=1-\frac nS,\qquad u=\frac1n,\qquad
+ g=\tr a^3,\qquad f=\tr a^4.
+\]
+For $0<t\le 1/2$ we construct a vector field $X$ which satisfies
+\begin{equation}\label{introbound}
+ \Div X\ \ge\ t\big(1-2t+(2f-3u)^2+g^2+|\nabla g|^2+
+                              |2a^3-3ua|^2\big).
+\end{equation}
+This is the assertion of Proposition~\ref{estimate}. Integrating
+\eqref{introbound} gives the gap. At the endpoint the last summand
+gives the polynomial satisfied by the shape operator.
+
+One difficulty in obtaining \eqref{introbound} is that a direct
+completion of squares produces a term $-7|\nabla g|^2$,
+as we show in Section~\ref{first}. To deal with this term we use
+vector fields involving the symmetric part of $\nabla^2a$. Their
+divergences contain third derivatives of $a$. Only three contractions
+of the symmetric third derivative are needed. All three are determined
+by lower derivatives, including the derivatives of $g$.
+
+In Section~\ref{geometry} we derive the requisite tensor identities.
+Section~\ref{first} gives a preliminary divergence calculation.
+In Sections~\ref{construction} and~\ref{finite} we specify the tensors
+in the full identity and prove two finite algebraic assertions.
+The proof of Theorem~\ref{main} is given in Section~\ref{end}.
+Section~\ref{volume} gives a consequence for complete immersions.
+The appendices describe a second verification and an additional
+low-order test.
+
+\section{Identities for the second fundamental form}\label{geometry}
+
+We may work on the unit normal double cover. If the original manifold
+is closed, so is the cover. All the formulas in this section are local.
+Suppose $S>0$ is constant. The ambient sphere after dilation has sectional
+curvature
+\[
+ c=1/S=(1-t)u.
+\]
+All covariant derivatives and norms below are taken in the rescaled
+metric. We identify a symmetric endomorphism with the associated
+covariant two-tensor. In corresponding orthonormal frames
+\[
+ a=A/\sqrt S,\qquad \tr a=0,\qquad |a|^2=1 .
+\]
+Let $T_{ijk}=\nabla_k a_{ij}$ and $H_{ijkm}=\nabla_m T_{ijk}$.
+Write
+\[
+ U=\Sym H,\quad D=H-U,\qquad W=\Sym\nabla U,\quad E=\nabla U-W,
+\]
+where $\Sym$ denotes the average over all permutations of the slots.
+The last slot is always the derivative slot before symmetrization.
+The Codazzi equation and minimality imply that $T$ is totally symmetric
+and trace free.
+
+For a list $v=(v_1,\ldots,v_q)$ of indices, write $v(s\to p)$ for
+replacement of $v_s$ by $p$ and $v\setminus s$ for deletion of the
+$s$-th position. In an orthonormal frame the Gauss equation gives
+\begin{equation}\label{comm}
+ (\C_{bm}Y)_v=\sum_{s,p}\big[
+ c(\delta_{v_s m}\delta_{bp}-\delta_{v_s b}\delta_{mp})
+ +a_{v_s m}a_{bp}-a_{v_s b}a_{mp}\big]Y_{v(s\to p)} .
+\end{equation}
+Here $\C_{bm}Y$ is the alternating part
+$\nabla_m\nabla_bY-\nabla_b\nabla_mY$ of the covariant Hessian,
+without a factor of $1/2$. This notation includes the connection on
+the derivative slot. We take $\Delta=\tr\nabla^2$.
+We write $Y\ct Z$ for the contraction of all slots of $Y$ against
+the same number of slots of $Z$. For a tensor with less symmetry
+we specify the slots involved.
+
+\begin{lemma}\label{basic}
+We have
+\begin{equation}\label{base}
+ \Delta a=-ta,\qquad a\ct T=0,\qquad
+ |T|^2=t,\qquad \sum_{ijk}T_{ijk}H_{ijkm}=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $\sum_k\nabla_k a_{ik}=0$, symmetry of $T$ gives
+$\Delta a_{ij}=\sum_k(\C_{jk}a)_{ik}$.
+Substitution of \eqref{comm} gives $(nc-1)a_{ij}=-ta_{ij}$.
+The derivative and the Laplacian of $|a|^2=1$ give $a\ct T=0$ and
+$|T|^2=t$, respectively. Differentiate the latter identity.
+\end{proof}
+
+\begin{lemma}\label{skew}
+For a list $v$ of length three,
+\begin{equation}\label{d}
+ D_{vm}=\tfrac14\sum_{s=1}^3(\C_{v_s m}a)_{v\setminus s}.
+\end{equation}
+For a list $v$ of length four, set $b=v_s$ and $r=v\setminus s$
+in summand $s$. Then
+\begin{equation}\label{e}
+ E_{vm}=\tfrac15\sum_{s=1}^4
+ \big[(\C_{bm}T)_r+\nabla_bD_{rm}-\nabla_mD_{rb}\big].
+\end{equation}
+In particular $D$ depends only on $a$ and the metric, and $E$
+depends only on $a,T$ and the metric, with $c$ fixed.
+\end{lemma}
+\begin{proof}
+Since $H$ is symmetric in its first three positions, its full
+symmetrization averages the four choices of final slot. The difference
+$H_{ijbm}-H_{ijmb}$ equals $(\C_{bm}a)_{ij}$. This proves \eqref{d}.
+Similarly, the difference $\nabla_mU_{rb}-\nabla_bU_{rm}$ equals
+\[
+ \nabla_m\nabla_b T_r-\nabla_b\nabla_m T_r
+                 -\nabla_mD_{rb}+\nabla_bD_{rm}.
+\]
+Average over the five choices of final slot to obtain \eqref{e}.
+When differentiating \eqref{d}, apply the product rule to all factors
+of $a$ in \eqref{comm} and use $\nabla a=T$.
+\end{proof}
+
+Set $L_{ij}=\sum_{kl}T_{ikl}T_{jkl}$ and write $I$ for the metric.
+Whenever $x_1,\ldots,x_n$ denote the eigenvalues of $a$, we first take
+covariant derivatives and then diagonalize $a$ at the point in question.
+
+\begin{lemma}\label{utr}
+The following formulas hold.
+\begin{align}
+ |D|^2&=\tfrac32\big(f-g^2-(1+t)c\big),\label{dn}\\
+ \tr U&=-\tfrac t2 a,\label{tu}\\
+ a\ct U&=-L+\tfrac12(a^2-ga-cI),\label{au}\\
+ T\ct U&=-\tfrac12 a\nabla g.\label{tt}
+\end{align}
+\end{lemma}
+\begin{proof}
+In a diagonal frame \eqref{comm} and \eqref{d} show that, up to
+permutations of the first three slots, the only possibly nonzero
+components of $D$ are
+\begin{equation}\label{pairs}
+ D_{iikk}=-D_{kkii}=\tfrac12(x_i-x_k)(c+x_ix_k),\qquad i\ne k .
+\end{equation}
+Each pair $i<k$ gives six components. Hence
+\[
+ |D|^2=\tfrac32\sum_{i<k}(x_i-x_k)^2(c+x_ix_k)^2 .
+\]
+For $j=0,1,2$, the sums $\sum_{i<k}(x_i-x_k)^2(x_i x_k)^j$
+are $n,-1,f-g^2$, respectively, by $\sum x_i=0$ and $\sum x_i^2=1$.
+Using $nc=1-t$ proves \eqref{dn}.
+
+A trace involving two of the first three slots of $H$ is zero.
+A trace involving the last slot is $\Delta a=-ta$. The two types occur
+with equal weights in $U$, giving \eqref{tu}. Differentiating $a\ct T=0$
+gives $\sum_{ij}a_{ij}H_{ijkm}=-L_{km}$. On the other hand,
+\[
+ \sum_i x_iD_{iikk}=\tfrac12(c+gx_k-x_k^2).
+\]
+The corresponding off-diagonal contractions vanish, which proves
+\eqref{au}. Finally, for each fixed $k$,
+\begin{align*}
+ \sum_{ijl} T_{ijl}D_{ijlk}
+ &=\tfrac32\sum_i T_{iik}(x_i-x_k)(c+x_ix_k)\\
+ &=\tfrac32 x_k\sum_i x_i^2 T_{iik}
+  =\tfrac12 x_k\nabla_k g .
+\end{align*}
+Here $\sum_iT_{iik}=\sum_i x_iT_{iik}=0$. Subtracting from the
+last formula of \eqref{base} proves \eqref{tt}.
+\end{proof}
+
+Define
+\[
+ \A=\sum_{ijk}x_i^2T_{ijk}^2,\qquad
+ \B=\sum_{ijk}x_i x_j T_{ijk}^2 .
+\]
+Equivalently, using summation over repeated indices, these are
+$(a^2)_{ip}T_{ijk}T_{pjk}$ and $a_{ip}a_{jq}T_{ijk}T_{pqk}$.
+
+\begin{lemma}\label{un}
+We have
+\begin{equation}\label{unorm}
+ |U|^2=t(2t-1-3c)+3(\A-2\B)-\tfrac32\big(f-g^2-(1+t)c\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the commutator formula,
+$H_{ijk\ell}=\nabla_k T_{ij\ell}+(\C_{k\ell}a)_{ij}$.
+Take the divergence in $\ell$ and commute the derivatives of $T$.
+Using $\sum_\ell\nabla_\ell T_{ij\ell}=-ta_{ij}$, we obtain
+\begin{equation}\label{lt}
+ \Delta T_{ijk}=-tT_{ijk}+\sum_\ell(\C_{k\ell}T)_{ij\ell}
+                     +\sum_\ell\nabla_\ell(\C_{k\ell}a)_{ij}.
+\end{equation}
+In the middle term, the contributions from the three slots in
+\eqref{comm} are, respectively,
+\[
+ (c+x_ix_k)T_{ijk},\quad(c+x_jx_k)T_{ijk},\quad
+ ((n-1)c-x_k^2)T_{ijk}.
+\]
+For the last term the part of $(\C_{k\ell}a)_{ij}$ arising from
+the first slot of $a$ is
+\[
+ c(\delta_{i\ell}a_{kj}-\delta_{ik}a_{\ell j})
+       +a_{i\ell}(a^2)_{kj}-a_{ik}(a^2)_{\ell j}.
+\]
+The divergence of this expression in $\ell$ is
+$(c+x_i(x_k+x_j)-x_j^2)T_{ijk}$. Indeed $\Div a=0$ and
+$\sum_\ell\nabla_\ell(a^2)_{\ell j}
+=\sum_{\ell p}a_{\ell p}T_{\ell pj}=0$. Interchanging $i,j$ gives
+the contribution from the other slot. Since $-t+(n+3)c=1-2t+3c$,
+we conclude, without summing over $i,j,k$, that
+\[
+ \Delta T_{ijk}=
+ \big(1-2t+3c-x_i^2-x_j^2-x_k^2
+                   +2x_ix_j+2x_ix_k+2x_jx_k\big)T_{ijk}.
+\]
+Consequently
+\[
+ 0=\tfrac12\Delta|T|^2
+   = |H|^2+(1-2t+3c)t-3(\A-2\B).
+\]
+Full symmetrization is an orthogonal projection. Thus
+$|H|^2=|U|^2+|D|^2$, and \eqref{dn} proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{wlem}
+Fix the last slot $m$ of $E$ and denote the resulting four-tensor by
+$E_m$. Then
+\begin{align}
+ (\tr W)_{ijm}&=-\tfrac t2T_{ijm}-\sum_k E_{ijkkm},\label{wt}\\
+ (Y\ct W)_{\cdot m}&=\nabla_m(Y\ct U)-(\nabla_mY)\ct U-Y\ct E_m,
+                         \qquad Y=a,T .\label{wy}
+\end{align}
+On the right hand side of \eqref{wy} one can use only $a,T,U$,
+the metric and the constants $t,c$.
+\end{lemma}
+\begin{proof}
+Differentiate \eqref{tu}--\eqref{tt} and substitute
+$\nabla_m U=W_{\cdot m}+E_m$. In $(\nabla_mY)\ct U$ only the original
+slots of $Y$ are contracted. For the first term on the right in
+\eqref{wy}, substitute \eqref{au} or \eqref{tt} before differentiating.
+Replace $\nabla g$ by $3(a^2)\ct T$, and apply the product rule with
+$\nabla a=T$ and $\nabla T=U+D$. Lemma~\ref{skew} gives the result.
+\end{proof}
+
+\section{A preliminary divergence calculation}\label{first}
+
+We give a calculation which illustrates the role of the cubic trace
+and explains the choice of terms in \eqref{introbound}.
+All the identities in this section will be proved directly.
+For $j\ge0$ put
+\[
+ p_j=\tr a^j,\qquad \Phi_j=(a^j)\ct T=\frac{1}{j+1}\nabla p_{j+1}.
+\]
+In particular, $\Phi_0=\Phi_1=0$, $\Phi_2=\nabla g/3$ and
+$\Phi_3=\nabla f/4$. We identify vectors with covectors.
+For a two-tensor we take the divergence in the first slot.
+
+\begin{lemma}\label{smalldiv}
+We have
+\begin{align}
+ D_1:=\Div\Phi_3&=2\A+\B-tf,\label{d1}\\
+ D_2:=\Div(a\Phi_2)&=2\B-\A+f-g^2-c,\label{d2}\\
+ \Delta g&=6\ip{a}{L}-3tg.\label{dg}
+\end{align}
+\end{lemma}
+\begin{proof}
+Differentiate $a^3$ in $\Phi_3$. The two outer factors contribute
+$\A$ each, and the middle one contributes $\B$. The divergence of
+$T$ gives $-ta$, proving \eqref{d1}. Differentiating $\Phi_2$ in
+the same way gives \eqref{dg}.
+
+For \eqref{d2} we use $\Div a=0$. The derivative of $a^2$ gives
+$2\B$. The remaining term is $\sum_{ij}x_i x_j^2 H_{jjii}$.
+By \eqref{pairs},
+\[
+ H_{jjii}-H_{iijj}=(x_j-x_i)(c+x_ix_j).
+\]
+Since $\sum_i x_i H_{iijj}=-L_{jj}$, this term is
+\[
+ -\A+\sum_{ij}x_i x_j^2(x_j-x_i)(c+x_ix_j)
+ =-\A+f-g^2-c .
+\]
+This proves the assertion.
+\end{proof}
+
+Let
+\[
+ B=a^2-ga-uI,\quad K=B-tuI,\quad Q=L-tuI,\quad
+ V=U-3\Sym(a\otimes K).
+\]
+Set $w=f-g^2$. Then $|B|^2=w-u$ and $\ip{a}{K}=0$.
+Define the symmetric three-tensor $R$ by
+\[
+ R_{ijk}=\sum_p(a_{ip}T_{pjk}+a_{jp}T_{ipk}+a_{kp}T_{ijp})
+                                   -\tfrac32gT_{ijk}.
+\]
+
+\begin{proposition}\label{short}
+The fields $Y=3\nabla f+(a-7gI)\nabla g$ and
+$Y_R=\tfrac{12}5\Phi_3+\tfrac95a\Phi_2-\tfrac92g\Phi_2$ satisfy
+\begin{align}
+ \Div Y={}&(1-2t)(t+6|B|^2)+|V|^2+4|R|^2
+                      -6|aK|^2-7|\nabla g|^2,\label{short1}\\
+ \Div Y_R={}&|R|^2-\tfrac35\big(3c-(3-4t)w+\tfrac14tg^2\big)
+                      -\tfrac32|\nabla g|^2 .\label{short2}
+\end{align}
+\end{proposition}
+\begin{proof}
+Since $R_{ijk}=(x_i+x_j+x_k-3g/2)T_{ijk}$ in a diagonal frame,
+\eqref{dg} implies
+\begin{equation}\label{rnorm}
+ |R|^2=3\A+6\B-\tfrac32g\Delta g-\tfrac94tg^2.
+\end{equation}
+Substituting \eqref{d1} and \eqref{d2} into the divergence of $Y_R$
+now gives \eqref{short2}.
+
+Write $J=3\Sym(a\otimes K)$. There are six ways to put the two
+slots of $a$ in four positions. Pair one such term with the other
+terms in the sum, including itself. The identical pairing gives
+$|K|^2$, the complementary pairing gives $\ip{a}{K}^2=0$, and the
+four cross pairings give $4|aK|^2$. Hence
+\[
+ |J|^2=\tfrac32|K|^2+6|aK|^2,\qquad
+ \ip{U}{J}=\tfrac32|K|^2-3\ip{B}{Q}.
+\]
+The second equality uses $a\ct U=K/2-Q$ and $\tr Q=0$.
+Since $|K|^2=w-u+t^2u$, equations \eqref{unorm} and \eqref{d2}
+give
+\[
+ |U|^2-\tfrac32|K|^2=t(2t-1)-3D_2.
+\]
+It follows that
+\[
+ |V|^2-6|aK|^2=t(2t-1)-3D_2+6\ip{B}{Q}.
+\]
+Now $\ip{B}{Q}=\A-tu-g(\Delta g+3tg)/6$. Using \eqref{rnorm}
+and collecting terms gives
+\[
+ (1-2t)(t+6|B|^2)+|V|^2-6|aK|^2+4|R|^2
+                   =12D_1+3D_2-7g\Delta g .
+\]
+Subtracting $7|\nabla g|^2$ gives \eqref{short1}.
+\end{proof}
+
+The term $-7|\nabla g|^2$ in \eqref{short1} disappears if $g$ is
+constant. A sign argument using only the displayed squares would
+still have to account for $-6|aK|^2$. We will use a larger family
+of divergences. In the resulting inequality the gradient of $g$
+occurs with a positive coefficient. Proposition~\ref{short} is
+included to motivate the construction and to provide small checks
+of the conventions in Section~\ref{geometry}.
+
+\section{Construction of the vector field and the quadratic forms}
+\label{construction}
+
+Our aim is to prove the following local result. We continue to use
+the rescaled metric and $t=1-n/S$, $u=1/n$.
+
+\begin{proposition}\label{estimate}
+Suppose $n<S\le2n$. The field $X$ defined in \eqref{xfield} below
+satisfies
+\begin{equation}\label{bound}
+ \Div X\ge t\big(1-2t+(2f-3u)^2+g^2+|\nabla g|^2+
+                                   |2a^3-3ua|^2\big).
+\end{equation}
+The field is defined globally, is invariant under reversal of the
+normal, and has a bound depending only on $n$ and $S$.
+\end{proposition}
+
+We first explain the form of the construction. When $t=0$,
+Lemma~\ref{basic} gives $T=0$ and hence $U=0$. At $t=1/2$ the
+model with three principal curvatures in Section~\ref{end} satisfies
+$2a^3=3ua$, $2f=3u$, $g=0$. These observations suggest using two
+different families of squares. The first family is multiplied by
+$1-2t$, the second by $2t$. This permits different vanishing
+conditions at the two endpoints. The model relations at $t=1/2$
+are not used as substitutions.
+
+We give the precise expressions for the field and the two families.
+The accompanying file \fn{certificate.json} is a table of integers
+and tensor indices. It has three arrays called \fn{fields}, \fn{blocks}
+and \fn{positive}. All array indices in what follows start at zero.
+The file is specified by its digest in Appendix~\ref{reproduction}.
+
+\subsection{Index lists and the vector field}
+A monomial is a list of factors. A list of two, three, or four
+integer labels represents the corresponding component of $a,T$, or
+$U$, respectively. The list $[\fn{"d"},i,j]$ represents $\delta_{ij}$.
+Every nonnegative label occurs twice in a monomial. The corresponding
+frame index is summed from $1$ to $n$. A negative label $-j$ occurs
+once and denotes the $j$-th free slot, counted from one.
+Indices in different monomials are summed independently.
+The empty product is the scalar $1$.
+
+Entry $\nu$ of \fn{fields} consists of a monomial $V_\nu$ with
+one free slot and a list $L_\nu$ of triples of integers. Raise the
+free index by the metric. Set $\NN=10^{74}$ and put
+\begin{equation}\label{xfield}
+ h_\nu(t,u)=\sum_{[i,j,z]\in L_\nu}zt^i u^j,\qquad
+ Z=\sum_{\nu=0}^{258}h_\nu(t,u)V_\nu,\qquad X=\frac{Z}{2\NN}.
+\end{equation}
+For example, the first two monomials are
+\begin{align*}
+ &\fn{[[1,2],[3,0],[0,1],[2,3,-1]]},\\
+ &\fn{[[0,2],[3,-1],[0,1],[1,2,3]]}.
+\end{align*}
+They are $\Phi_3$ and $a\Phi_2$ in Lemma~\ref{smalldiv}.
+For bookkeeping assign weights $1,2,3$ to $a,T,U$ and weight zero
+to the metric. The field contains $1\,910$ scalar coefficient records.
+The following table counts its monomials by weight.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Weight & 5 & 7 & 9 & 11 & Total\\
+\midrule
+Without $U$ & 2 & 8 & 32 & 137 & 179\\
+With one $U$ & 0 & 2 & 12 & 66 & 80\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, third derivatives can occur only linearly in $\Div Z$.
+Every monomial in \eqref{xfield} has an even number of factors
+among $a,T,U$. Reversing the normal changes the sign of all three
+tensors. It follows that $Z$ is independent of the choice of normal.
+
+\subsection{The two families of tensors}
+The array \fn{blocks} has entries numbered $\alpha=0,\ldots,45$.
+For each block let $e_\alpha$ be its entry \fn{side}. This is $0$
+for $\alpha<23$ and $1$ otherwise. Its array \fn{tensors} gives
+monomials $B_{\alpha s}$, all with the same number $r$ of free slots.
+The entry \fn{shape} is a partition $\lambda$ of $r$, with $0\le r\le5$.
+
+Fill the rows of its diagram consecutively with $1,\ldots,r$.
+Write $R_\lambda$ for the permutations preserving each row and
+$C_\lambda$ for the permutations preserving each column. Put
+\begin{equation}\label{young}
+ \Y_\lambda=\sum_{\sigma\in C_\lambda,\ \tau\in R_\lambda}
+                  \sgn(\sigma)\Pi_{\sigma\circ\tau},\qquad
+ (\Pi_\pi B)_{i_1\ldots i_r}= B_{i_{\pi(1)}\ldots i_{\pi(r)}}.
+\end{equation}
+For $r=0$ use the identity. We do not divide by the orders of the groups.
+For each of the $d_\alpha$ entries of \fn{rows}, let
+\begin{equation}\label{rows}
+ F_{\alpha i}=\Y_\lambda
+       \left(\sum_{[s,b,d]\text{ in row }i}(b+du)B_{\alpha s}\right).
+\end{equation}
+The construction uses no representation theoretic assertions about
+the images of the operators in \eqref{young}.
+
+Four particular rows will be used separately. Write $\varnothing$
+for the empty partition.
+\begin{equation}\label{four}
+\begin{array}{cclll}
+ \alpha&i&\lambda&\text{before applying }\Y_\lambda&F_{\alpha i}\\ \hline
+ 23&0&\varnothing& 2f-3u & 2f-3u\\
+ 24&0&\varnothing& g & g\\
+ 25&0&(1)& (a^2)\ct T & \nabla g/3\\
+ 28&1&(2)& 2a^3-3ua & 2(2a^3-3ua)
+\end{array}
+\end{equation}
+Indeed, in block $23$ the first row is
+$[[0,0,-3],[1,2,0]]$ and the first two monomials are $1,\tr a^4$.
+The next two specified rows each contain one monomial,
+$[[2,0],[0,1],[1,2]]$ and $[[2,0],[0,1],[1,2,-1]]$, respectively.
+The last row in \eqref{four} is $[[0,0,-3],[2,2,0]]$.
+The monomials with indices $0$ and $2$ are $a$ and $a^3$.
+Since both are symmetric, the operator $I+\Pi_{(12)}$ doubles
+their linear combination.
+
+\subsection{Scalar and matrix coefficients}
+Let
+\[
+ \Bern_{d,i}(s)=\binom di s^i(1-s)^{d-i}.
+\]
+Use the $3$ by $6$ array \fn{positive} as the coefficients $p_{ij}^*$
+in
+\begin{equation}\label{poly}
+ P(t,u)=\sum_{i=0}^2\sum_{j=0}^5p_{ij}^*
+                 \Bern_{2,i}(2t)\Bern_{5,j}(2u).
+\end{equation}
+In block $\alpha$ the array \fn{matrices} specifies three symmetric
+integer matrices $M_{\alpha h}$ of order $d_\alpha$, $h=0,1,2$.
+For $i\ge j$ the triple in position $i(i+1)/2+j$ consists of the
+three entries $(M_{\alpha h})_{ij}$ in this order.
+Put
+\begin{align}
+ M_\alpha(u)&=\sum_{h=0}^2 \Bern_{2,h}(2u)M_{\alpha h},\label{matu}\\
+ \E_e&=\sum_{\alpha:\ e_\alpha=e}\ \sum_{i,j=0}^{d_\alpha-1}
+        (M_\alpha(u))_{ij}\ip{F_{\alpha i}}{F_{\alpha j}},
+         \qquad e=0,1.\label{energies}
+\end{align}
+Each inner product sums over all ordered choices of frame indices
+in the free slots. Within each block the number of factors among
+$a,T,U$ has constant parity. Thus both functions in \eqref{energies}
+are independent of the normal.
+
+\section{Verification of the divergence inequality}\label{finite}
+
+The proof of Proposition~\ref{estimate} uses two finite calculations.
+We state each explicitly. Both are carried out in the accompanying
+program \fn{verify.py}. The only input file is the integer table of
+Section~\ref{construction}. In particular, the verification does not
+use a numerical optimizer.
+
+\begin{lemma}\label{positive}
+All $18$ integers $p_{ij}^*$ are greater than $2\NN$.
+All $138$ control matrices $M_{\alpha h}$ are positive definite.
+Moreover, let $e_i$ denote the coordinate vector with index $i$,
+counting from zero, and put
+\begin{equation}\label{shifts}
+ \begin{split}
+ D_{23}^*&=\NN e_0e_0^{\mathsf T},\qquad
+ D_{24}^*=\NN e_0e_0^{\mathsf T},\\
+ D_{25}^*&=9\NN e_0e_0^{\mathsf T},\qquad
+ D_{28}^*=\tfrac{\NN}{4} e_1e_1^{\mathsf T}.
+ \end{split}
+\end{equation}
+For each of these four indices and each $h=0,1,2$ the matrix
+$M_{\alpha h}-D_\alpha^*$ is positive definite.
+\end{lemma}
+\begin{proof}
+The scalar assertion is a direct comparison of integers. We describe
+the integer calculation for the matrices. For each matrix start with
+its lower triangle $B$ and set $d=1$. At step $k$ read $p=B_{kk}$,
+check that $p>0$, and for $i\ge j>k$ replace
+\begin{equation}\label{bareiss}
+ B_{ij}\ \longleftarrow\ (pB_{ij}-B_{ik}B_{jk})/d .
+\end{equation}
+Check that the remainder of every division is zero. After the update
+of the entire active triangle put $d=p$.
+
+To see why the test suffices, let $\Delta_k$ denote the leading
+minor of order $k$ of the input, with $\Delta_0=1$. At the start
+of step $k$, $d=\Delta_k$ and the active matrix is $\Delta_k$ times
+the Schur complement of the first $k$ rows and columns. This holds
+initially. The determinant formula for a Schur complement gives
+$p=\Delta_{k+1}$, and \eqref{bareiss} gives the same assertion for
+the next step. Thus the positive pivots prove positive definiteness.
+The routines \fn{read\_matrix}, \fn{positive} and
+\fn{check\_four\_rows} give positive pivots in every case, including
+the twelve subtractions in \eqref{shifts}. The latter routine also
+checks the rows in \eqref{four}.
+\end{proof}
+
+\begin{proposition}\label{identity}
+For the tensors and the field in Section~\ref{construction} we have
+the identity
+\begin{equation}\label{exact}
+ \Div Z=(1-2t)\E_0+2t\E_1+t(1-2t)P(t,u).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We describe the verification in detail. All coefficients in the
+calculation belong to $\QQ[t,u,u^{-1}]$. We substitute $c=(1-t)u$.
+Form the expression
+\[
+ \RR=(1-2t)\E_0+2t\E_1+t(1-2t)P-\Div Z .
+\]
+We expand it into complete contractions using the following rules.
+
+\smallskip
+\noindent\emph{Expansion of the inner products.}
+For each ordered pair of rows in \eqref{energies}, expand
+\eqref{rows} by bilinearity. In applying the two permutation sums
+in \eqref{young} use
+\[
+ \ip{\Pi_\pi B}{\Pi_\rho C}
+      =\ip{B}{\Pi_{\pi^{-1}\circ\rho} C}.
+\]
+This follows by renaming all free frame indices in the sum on the
+left. Use disjoint internal labels in $B$ and $C$ and identify
+only the indicated free slots. In particular the two off-diagonal
+entries of a symmetric matrix are both included. The routines
+\fn{young\_pairs}, \fn{inner} and \fn{gram\_terms} perform this step.
+
+\smallskip
+\noindent\emph{Expansion of the divergence.}
+The factors $h_\nu$ in \eqref{xfield} are constant on $M$. For each
+product $V_\nu$, differentiate one factor at a time and contract the
+new derivative slot with its unique free slot. Use
+\[
+       \nabla a=T,\qquad\nabla T=U+D,\qquad\nabla U=W+E .
+\]
+Insert \eqref{d} and \eqref{e}, using fresh summation labels for
+every substitution. Metrics are parallel. This is implemented by
+\fn{derive}, \fn{curvature}, \fn{D}, \fn{E} and \fn{vector\_terms}.
+
+\smallskip
+\noindent\emph{Identification of equal contractions.}
+Eliminate a metric $\delta_{ij}$ by identifying the two labels.
+If $i=j$, the closed metric loop contributes $n=u^{-1}$.
+The remaining factors $a,T,U,W$ are totally symmetric of orders
+$2,3,4,5$. Associate a vertex to each factor and join the two
+occurrences of each summation label by an edge. A loop contributes
+two to the degree. The degree therefore specifies the tensor.
+For example $\A$ has two vertices of degree three joined by two
+edges and by a path through two vertices of degree two.
+
+The program splits the multigraph into connected components. In each
+component it permutes the vertices and records the full adjacency
+multiplicities, with the number of loops on the diagonal. It sorts the
+components and reconstructs a contraction by assigning a new label
+to each edge. The permutation is checked to be bijective.
+Thus the operations in \fn{canonical} only permute factors, permute
+symmetric slots and rename dummy indices. Retaining two different
+records for isomorphic graphs would merely leave more terms to check.
+No pair of different contractions is identified on the basis of a
+hash or a numerical evaluation.
+
+\smallskip
+\noindent\emph{Substitutions.}
+First remove traces, using $\tr a=\tr T=0$,
+\eqref{tu} and \eqref{wt}. Once there are no loops, the labels at
+each vertex are distinct. If the label set of one vertex is contained
+in that of another, all slots of the former are contracted against
+the latter. Apply the entry in the following table. A scalar entry
+gives the result of the contraction.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+&$a$&$T$&$U$&$W$\\
+\midrule
+$a$&$1$&$0$&\eqref{au}&\eqref{wy}\\
+$T$&&$t$&\eqref{tt}&\eqref{wy}\\
+$U$&&&\eqref{unorm}&\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no $W$ in the squares and no vector product contains two
+copies of $U$. A differentiated product containing $W$ thus contains
+neither $U$ nor another $W$. For \eqref{wy}, any one of the remaining
+slots may be taken as $m$ by symmetry. In particular the program
+differentiates the full expression $-\frac32 a((a^2)\ct T)$
+when computing $T\ct W$.
+
+After each replacement, eliminate metrics and collect equal contractions
+again. Each branch of this recursion decreases the triple
+\[
+   (\text{number of }W,\ \text{number of }U,\ \text{number of vertices})
+\]
+in lexicographic order. For instance, \eqref{wy} may introduce a
+copy of $U$ but removes the only $W$. This proves termination.
+The routines \fn{replace}, \fn{normal} and \fn{reduce\_sum}
+carry out the recursion.
+
+\smallskip
+\noindent\emph{Coefficient comparison.}
+The following counts are obtained after adding the three terms on
+the right of \eqref{exact} and subtracting the divergence, before the
+trace and contraction substitutions.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+$(\#U,\#W)$ & $(0,0)$ & $(1,0)$ & $(2,0)$ & $(0,1)$\\
+\midrule
+Distinct diagrams with nonzero coefficient & 526 & 353 & 65 & 58\\
+\bottomrule
+\end{tabular}
+\end{center}
+These $1\,002$ diagrams have $8\,305$ nonzero Laurent monomials in
+their coefficients. After substitution the coefficient of each
+$t^i u^j$ for every remaining diagram, including the empty diagram,
+is zero. This last test is the empty result check in \fn{verify}.
+Since each substitution is an identity, this proves $\RR=0$.
+No assertion of linear independence of the remaining contractions,
+or uniqueness of a normal form, is required.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{estimate}]
+For $0\le s\le1$ the numbers $\Bern_{d,i}(s)$ are nonnegative and
+sum to one. Hence $P>2\NN$ on the entire square $[0,1/2]^2$.
+By Lemma~\ref{positive}, the matrices $M_\alpha(u)$ are positive
+definite. For the four indices in \eqref{shifts}, so are the matrices
+$M_\alpha(u)-D_\alpha^*$. Apply these matrix inequalities separately
+to each orthonormal component of \eqref{rows}. We obtain $\E_0\ge0$
+and
+\begin{align*}
+ \E_1&\ge\NN\big(|F_{23,0}|^2+|F_{24,0}|^2+
+                9|F_{25,0}|^2+\tfrac14|F_{28,1}|^2\big)\\
+ &=\NN\big((2f-3u)^2+g^2+|\nabla g|^2+|2a^3-3ua|^2\big).
+\end{align*}
+The subtractions in \eqref{shifts} account for all cross terms
+between a selected row and the other rows of its block.
+Divide \eqref{exact} by $2\NN$ to obtain \eqref{bound}.
+Finally, $|a|=1$ and $|T|^2=t$, and \eqref{unorm} bounds $|U|$ in
+terms of $n,S$ since $|x_i|\le1$. Equation \eqref{xfield} gives
+the asserted bound for $X$. Its invariance was noted in
+Section~\ref{construction}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}\label{end}
+
+Suppose $n<S<2n$. Since $t=1-n/S$, we have $0<t<1/2$.
+Proposition~\ref{estimate} and the divergence theorem give
+\[
+ 0=\int_M\Div X\dd\ \ge\ t(1-2t)\vol(M)>0 .
+\]
+This is a contradiction.
+
+Suppose next that $S=2n$. Then $t=1/2$, so integrating \eqref{bound}
+gives
+\[
+ \int_M\big((2f-3u)^2+g^2+|\nabla g|^2+|2a^3-3ua|^2\big)\dd=0 .
+\]
+By continuity, $2a^3=3ua$ at every point. Returning to the original
+scale gives $A^3=3A$. Its eigenvalues must lie in $\{-\sqrt3,0,\sqrt3\}$.
+If $m_+$ and $m_-$ denote the multiplicities of $\sqrt3$ and
+$-\sqrt3$, then
+\[
+ m_+=m_-,\qquad 3(m_++m_-)=2n .
+\]
+Thus all three eigenvalues occur and have multiplicity $m=n/3$.
+
+For completeness we give a direct argument for the restriction
+on $m$. In the rescaled metric let $r=\sqrt{3u/2}$ and let
+$E_+,E_0,E_-$ be the eigenspaces of $a$ for $r,0,-r$. They form
+smooth bundles locally, since the spectral projections are polynomials
+in $a$. If $Y,Z$ are local eigensections for $\lambda,\mu$, then
+\begin{equation}\label{eigen}
+ T(Y,Z,V)=(\lambda-\mu)\ip{\nabla_VY}{Z}.
+\end{equation}
+This follows by differentiating $aY=\lambda Y$ and using constancy of
+$\lambda$. By symmetry, $T$ vanishes whenever two of its arguments
+belong to the same eigenbundle.
+
+Let $Y\in E_+$ and $Z\in E_-$ be local unit sections. Set
+$v=T(Y,Z,\cdot)^\sharp\in E_0$, with $\sharp$ denoting the metric
+dual. Equation \eqref{eigen} gives
+$(\nabla_ZY)_0=v/r$ and $(\nabla_YZ)_0=-v/r$.
+Differentiating $T(Y,Y,Z)=0$ along $Z$ and then interchanging $Y,Z$
+gives
+\[
+ H(Y,Y,Z,Z)=-2|v|^2/r,\qquad H(Z,Z,Y,Y)=2|v|^2/r.
+\]
+By symmetry of $U$ and \eqref{pairs}, the difference of these
+expressions is $2r(c-r^2)=-2ru$. Consequently $|v|^2=3u^2/4$.
+At any point the bilinear map
+\[
+ \beta:E_+\times E_-\to E_0,\qquad
+ \beta(Y,Z)=\frac{2}{\sqrt3\,u}T(Y,Z,\cdot)^\sharp
+\]
+satisfies $|\beta(Y,Z)|=|Y|\,|Z|$.
+
+Choose an orthonormal basis $e_0,\ldots,e_{m-1}$ of $E_+$.
+Use the isometry $\beta(e_0,\cdot)$ to identify $E_0$ with $E_-$.
+The endomorphisms $J_i=\beta(e_i,\cdot)$ then satisfy $J_0=I$ and
+\[
+ J_i^*J_j+J_j^*J_i=2\delta_{ij}I
+\]
+by polarization. For $i>0$ we have $J_i^*=-J_i$ and $J_i^2=-I$.
+Two different $J_i$ with positive indices anticommute.
+
+Set $k=\lfloor(m-1)/2\rfloor$. On the complexification of $E_-$,
+the $k$ endomorphisms $\mathrm iJ_{2s-1}J_{2s}$, $1\le s\le k$,
+are commuting involutions. The invertible endomorphism $J_{2s-1}$
+interchanges the two signs of the $s$-th involution and preserves the
+signs of the others. All $2^k$ joint eigenspaces therefore have the
+same dimension. In particular $2^k$ divides $m$. Among the integers
+from one to eight this leaves $1,2,4,8$. For $m\ge9$ one has $2^k>m$,
+as is seen by starting at $9,10$ and increasing $m$ by two at each
+step. This completes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\begin{remark}\label{example}
+The endpoint can be seen directly in dimension three.
+In the five-dimensional Euclidean space of trace-free symmetric
+real $3$ by $3$ matrices with inner product $\tr(YZ)$, set
+\[
+ x_0=\operatorname{diag}(1,0,-1)/\sqrt2,\qquad
+ N_0=\operatorname{diag}(1,-2,1)/\sqrt6 .
+\]
+The $\SO(3)$ conjugacy orbit of $x_0$ lies in $\sphere^4$ and is
+closed. Its tangent space at $x_0$ consists of $[K,x_0]$ with
+$K$ skew symmetric. As $x_0$ has distinct eigenvalues, this space
+is three-dimensional and the stabilizer fixes $N_0$. Conjugation
+of $N_0$ therefore gives a unit normal. In the three coordinate
+rotation directions the eigenvalues of the shape operator are
+$-((N_0)_{jj}-(N_0)_{ii})/((x_0)_{jj}-(x_0)_{ii})$ for $i<j$.
+They are $-\sqrt3,0,\sqrt3$. Thus the orbit is minimal and $S=6$.
+\end{remark}
+
+\section{A consequence for complete immersions}\label{volume}
+
+The proof of Proposition~\ref{estimate} did not use compactness.
+Consequently any complete example in the open interval would satisfy
+a quantitative restriction on its intrinsic geometry.
+
+\begin{corollary}\label{growth}
+Let $x:M^n\to\sphere^{n+1}(1)$ be a minimal immersion of a connected
+complete manifold without boundary. If $S$ is constant and $n<S<2n$,
+there exists $\eta>0$ depending only on $n,S$ such that
+\[
+ \operatorname{area}(\partial\Omega)\ge\eta\vol(\Omega)
+\]
+for every relatively compact domain $\Omega\subset M$ with smooth
+boundary. Moreover, for every $o\in M$,
+\[
+ \liminf_{R\to\infty}\frac{\log\vol B(o,R)}{R}>0 .
+\]
+In particular, the open interval is excluded for complete immersions
+of subexponential intrinsic volume growth.
+\end{corollary}
+\begin{proof}
+It suffices to prove both assertions in the rescaled metric, as
+the changes in length, area and volume are constant factors.
+Let $C_0>0$ be a bound for $|X|$ in Proposition~\ref{estimate}.
+Put $\varepsilon=t(1-2t)>0$. Integration on $\Omega$ gives
+\[
+ \varepsilon\vol(\Omega)\le\int_{\partial\Omega}\ip{X}{\nu}\,d\sigma
+   \le C_0\operatorname{area}(\partial\Omega),
+\]
+where $\nu$ denotes the outward unit conormal, identified with its
+metric dual. This proves the first assertion.
+
+Write $v(R)=\vol B(o,R)$ and take a Lipschitz function $\chi_R$
+equal to one on $B(o,R)$, decreasing linearly with distance on the
+next unit annulus and vanishing outside $B(o,R+1)$. Its support is
+compact by completeness. Using the weak divergence formula, justified
+also by smooth approximation in $W^{1,1}$ on a compact neighborhood,
+we find
+\[
+ \varepsilon v(R)
+ \le\int_M\chi_R\Div X\dd
+ =-\int_M\ip{\nabla\chi_R}{X}\dd
+ \le C_0\big(v(R+1)-v(R)\big).
+\]
+It follows by iteration that
+$v(R)\ge v(1)(1+\varepsilon/C_0)^{\lfloor R-1\rfloor}$ for $R\ge1$.
+This proves the second assertion.
+\end{proof}
+
+\appendix
+\section{The finite calculation}\label{reproduction}
+
+\subsection{Specification of the data}
+All files referred to below are in the directory \fn{ancillary}.
+The data file \fn{certificate.json} has $1\,338\,578$ bytes.
+Its SHA-256 digest, read as one line, is
+\begin{center}
+\footnotesize\ttfamily
+e985428a16223275faf7219a88f86d4f203e60e23f2177de0df0abe2ace4027b
+\end{center}
+The equations in Section~\ref{construction} give the mathematical
+interpretation of every entry. There are $550$ basic tensor records
+in the blocks. There are $249$ rows on side zero and $259$ on side
+one. The three lower triangles per block contain a total of
+$13\,068$ integers. The following list records the block order.
+The two columns of row counts refer to the blocks $\alpha$ and
+$\alpha+23$, respectively. The partition is the same for the two.
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{\qquad\qquad}cccc@{}}
+\toprule
+$\alpha$&$\lambda$&$d_\alpha$&$d_{\alpha+23}$&
+$\alpha$&$\lambda$&$d_\alpha$&$d_{\alpha+23}$\\
+\midrule
+0&$\varnothing$&2&5&12&$(3,1)$&17&20\\
+1&$\varnothing$&1&3&13&$(2,2)$&12&14\\
+2&$(1)$&6&6&14&$(2,1,1)$&5&4\\
+3&$(2)$&12&21&15&$(4)$&6&8\\
+4&$(1,1)$&3&3&16&$(3,1)$&5&6\\
+5&$(2)$&4&10&17&$(2,2)$&4&5\\
+6&$(3)$&23&22&18&$(5)$&17&15\\
+7&$(2,1)$&22&21&19&$(4,1)$&27&22\\
+8&$(1,1,1)$&2&2&20&$(3,2)$&26&21\\
+9&$(3)$&9&9&21&$(3,1,1)$&11&7\\
+10&$(2,1)$&8&7&22&$(2,2,1)$&11&7\\
+11&$(4)$&16&21&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{How the coefficients were found}
+Give $a,T,U$ weights $1,2,3$, respectively. Take products and
+contractions of weight at most six with at most five free slots.
+The inner products have weight at most twelve. Inserting the formulas
+of Section~\ref{geometry}, differentiation increases the weight by at
+most one, so one can also use divergences of vector monomials of
+weight at most eleven.
+
+After choosing the tensor rows, the matching of Laurent coefficients
+in \eqref{exact} is linear in the matrix entries, the coefficients
+of the vector field and the scalar controls. Requiring positive control
+matrices leads to a semidefinite feasibility problem. We used a
+floating point search for an interior point, corrected the linear
+equations over the rationals and cleared denominators.
+The verification starts with the resulting integers and expands the
+identity afresh. Neither completeness of the search space nor a
+bound on the errors of the optimizer is needed.
+
+\subsection{Reproduction}
+To verify Lemma~\ref{positive} and Proposition~\ref{identity}, run
+\fn{verify.py} with \fn{certificate.json} beside it, using Python 3.10
+or later with assertions enabled. Both files can be copied to an
+otherwise empty directory. The program uses only the standard library.
+The additional programs below cross-check the calculation.
+The script \fn{run\_all.py} runs all seven programs, starting with
+the primary verification. The file \fn{expected.txt} gives the output.
+No computed intermediate result from that file is used.
+
+\subsection{A second verification}
+The program \fn{integer\_check.py} expands $20\RR$ over
+$\ZZ[t,u,u^{-1}]$. In this appendix only, use
+\[
+ B'=2U,\quad C'=20W,\quad J'=2D,\quad K'=20E,\qquad d'=10\nabla.
+\]
+Then $d'a=10T$, $d'T=5(B'+J')$, $d'B'=C'+K'$.
+Each basic monomial has at most one $U$. An inner product with
+$h$ copies of $U$ acquires a factor $20/2^h$ when written in terms
+of $B'$, and $h\le2$. A term in $-\Div Z$ acquires a factor
+$-2/2^h$ with $d'$ in place of $\nabla$, and $h\le1$.
+Thus all coefficients are integral.
+
+For comparison, the explicit formulas used in this calculation are
+\begin{align}
+ J'_{ijkm}&=\sum_{\mathrm{cyc}(i,j,k)}
+  \big[c(\delta_{im}a_{jk}-\delta_{jk}a_{im})
+       +a_{im}(a^2)_{jk}-a_{jk}(a^2)_{im}\big],\label{expandedJ}\\
+ K'_{ijklm}&=24\Sym_{ijkl}\big[
+       3c\delta_{im}T_{jkl}-3c\delta_{ij}T_{mkl}
+       +4a_{im}a_{jp}T_{pkl}\notag\\
+ &\hspace{21mm}{}-3a_{ij}a_{mp}T_{pkl}+(a^2)_{ij}T_{mkl}
+              -(a^2)_{im}T_{jkl}-a_{ij}a_{kp}T_{pml}\big].
+              \label{expandedK}
+\end{align}
+In \eqref{expandedK} sum over $p$ and fix $m$. To obtain
+\eqref{expandedJ}, group the six terms in \eqref{d} according to
+the slot paired with $m$. For \eqref{expandedK}, use
+$\sum_s\nabla_m J'_{rb}=0$ with the notation of \eqref{e}.
+The two remaining sums are $4\sum_s(\C_{bm}T)_r$ and
+$2\sum_s\nabla_bJ'_{rm}$. In units of $24\Sym_{ijkl}$ the first is
+\[
+ 2c\delta_{im}T_{jkl}-2c\delta_{ij}T_{mkl}
+       +2a_{im}a_{jp}T_{pkl}-2a_{ij}a_{mp}T_{pkl}.
+\]
+Differentiating the four terms in \eqref{expandedJ} gives the
+remaining terms of \eqref{expandedK}.
+
+For the contraction calculation the second program replaces each
+chain of second order factors by its endpoints and the number of
+copies of $a$ in it. A metric adds zero to the length. Closed chains
+are recorded separately, with a length-zero circuit contributing
+$u^{-1}$. The program retains all path multiplicities. It expands
+\eqref{young} by writing $\Y_\lambda=QR$, where $Q$ is the alternating
+column sum and $R$ the row sum, and using
+$\Y_\lambda^*\Y_\lambda=|C_\lambda|RQR$.
+To check positivity, choose a positive diagonal pivot $p=M_{kk}$ and
+column $v=M_{\cdot k}$. The identity
+$pM=vv^{\mathsf T}+(pM-vv^{\mathsf T})$ reduces the test to the
+second matrix with row and column $k$ removed. The remaining matrix
+is divided by its positive integer content at each step.
+The same method is applied to the shifted matrices. The four rows
+in \eqref{four} are checked by expanding the squared norms of their
+differences from the indicated tensors.
+
+\subsection{Consistency checks}
+The program \fn{geometry\_check.py} retains the free slots in
+\eqref{expandedJ}, \eqref{expandedK} and the contraction formulas.
+Starting with \eqref{comm} and the differential identities described
+in \fn{CHECKS.md}, it checks ten tensor expressions. The program
+\fn{compare\_expansions.py} compares the two implementations on the
+scalar term, each of the $46$ blocks and each of the $259$ fields
+before adding them. The $74\,582$ Laurent coefficients so counted
+agree, and each of the $1\,151$ different diagrams in their union
+has the same reduced expression in both implementations.
+
+The remaining tests use hand identities, sample models, changes
+of individual entries and a homogeneous orbit with $S=3n$.
+These comparisons are supplementary. The proof in
+Section~\ref{finite} uses exact polynomial identities for arbitrary
+$t,u$ and a positivity argument on the whole parameter square.
+
+\section{An identity involving the sixth power of the shape operator}
+\label{sixth}
+
+We give a further direct test of the commutator sign and of the
+derivatives of the cubic trace. For the notation of
+Section~\ref{first}, set
+\[
+ Y_6=26a\Phi_4+11(a^2\Phi_3-a^3\Phi_2)+20\Phi_5 .
+\]
+In the next sum write $s=x_i+x_j+x_k$ and $q=x_i^2+x_j^2+x_k^2$.
+
+\begin{proposition}\label{sixprop}
+We have
+\begin{align}
+ \Div Y_6={}&(26-20t)p_6-15gp_5-11f^2-15cf-11cg^2
+                      -\tfrac{11}9|\nabla g|^2\notag\\
+ &+\tfrac76\sum_{ijk}s^2(s^2+3q)T_{ijk}^2 .\label{order6}
+\end{align}
+\end{proposition}
+\begin{proof}
+Set $M_{lmn}=\sum_{ijk}x_i^l x_j^m x_k^nT_{ijk}^2$. These quantities
+are symmetric in the three exponents. For positive integers $l,m$,
+the product rule gives
+\begin{align*}
+ \Div(a^l\Phi_m-a^m\Phi_l)
+ ={}&\ip{\Div a^l}{\Phi_m}-\ip{\Div a^m}{\Phi_l}\\
+ &+\sum_{\nu=0}^{m-1} M_{l,\nu,m-1-\nu}
+      -\sum_{\nu=0}^{l-1} M_{m,\nu,l-1-\nu}\\
+ &+c(p_l p_{m+1}-p_{l+1}p_m)
+       +p_{l+1}p_{m+2}-p_{l+2}p_{m+1}.
+\end{align*}
+The second line comes from differentiating the powers of $a$ in
+$\Phi_m,\Phi_l$. The last line equals
+$\sum_{ij}x_i^l x_j^m(H_{jjii}-H_{iijj})$ by \eqref{pairs}.
+Use $\Div(a^j)=\sum_{\nu=0}^{j-1}a^{j-1-\nu}\Phi_\nu$.
+Taking $(l,m)=(1,4),(2,3)$ and also computing $\Div\Phi_5$ gives
+\begin{align*}
+ \Div(a\Phi_4)&=p_6-gp_5-cf-A_1,\\
+ \Div(a^2\Phi_3-a^3\Phi_2)&=c(f-g^2)+gp_5-f^2-|\nabla g|^2/9-A_2,\\
+ \Div\Phi_5&=A_3-tp_6 ,
+\end{align*}
+where
+\[
+ \begin{split}
+ A_1&=M_{400}-2M_{310}-2M_{211},\\
+ A_2&=2M_{310}-2M_{220}-M_{211},\\
+ A_3&=2M_{400}+2M_{310}+M_{220}.
+ \end{split}
+\]
+Since the exponents can be permuted, expanding the fourth degree
+polynomial in \eqref{order6} gives
+\[
+ \tfrac76\sum_{ijk}s^2(s^2+3q)T_{ijk}^2
+ =14M_{400}+70M_{310}+42M_{220}+63M_{211}
+ =-26A_1-11A_2+20A_3 .
+\]
+This proves \eqref{order6}.
+\end{proof}
+
+The program \fn{low\_order.py} checks \eqref{short1},
+\eqref{short2} and \eqref{order6} from tensor expressions without
+reading the integer table. In its output the field called
+\fn{X} is $Y_6$ of this appendix.
+
+\begin{thebibliography}{99}
+\bibitem{Cartan}
+\'E.~Cartan,
+\emph{Sur des familles remarquables d'hypersurfaces isoparam\'etriques
+dans les espaces sph\'eriques},
+Math. Z. \textbf{45} (1939), 335--367.
+
+\bibitem{Cecil}
+T.~E.~Cecil,
+\emph{Isoparametric and Dupin hypersurfaces},
+SIGMA \textbf{4} (2008), Paper 062, 28 pp., \arxiv{0809.1433}.
+
+\bibitem{Chern}
+S.-S.~Chern,
+\emph{Minimal submanifolds in a Riemannian manifold},
+Technical Report No.~19 (New Series), Department of Mathematics,
+University of Kansas, Lawrence, 1968.
+
+\bibitem{CDK}
+S.-S.~Chern, M.~do Carmo and S.~Kobayashi,
+\emph{Minimal submanifolds of a sphere with second fundamental form of
+constant length}, in \emph{Functional Analysis and Related Fields},
+Springer, 1970, 59--75.
+
+\bibitem{GTYZ}
+J.~Ge, H.~Tan, W.~Yan and Y.~Zhang,
+\emph{The second gap and rigidity in Chern's conjecture with constant
+cubic trace}, preprint, \arxiv{2609.27661}, 2026.
+
+\bibitem{GT}
+J.~Ge and Z.~Tang,
+\emph{Chern conjecture and isoparametric hypersurfaces},
+\arxiv{1008.3683}, version 3, 2012.
+
+\bibitem{Guan}
+S.~Guan,
+\emph{The second gap for minimal hypersurfaces in the unit sphere with
+constant cubic trace}, preprint, \arxiv{2609.26852}, 2026.
+
+\bibitem{Lawson}
+H.~B.~Lawson, Jr.,
+\emph{Local rigidity theorems for minimal hypersurfaces},
+Ann. of Math. (2) \textbf{89} (1969), 187--197.
+
+\bibitem{LXXZ}
+J.~Li, H.~Xu, Z.~Xu and E.~Zhao,
+\emph{On Chern conjecture for complete minimal hypersurfaces with
+constant scalar curvature in spheres}, preprint, \arxiv{2611.40480}, 2026.
+
+\bibitem{PT}
+C.-K.~Peng and C.-L.~Terng,
+\emph{Minimal hypersurfaces of spheres with constant scalar curvature},
+in \emph{Seminar on Minimal Submanifolds}, Ann. of Math. Stud.
+\textbf{103}, Princeton University Press, 1983, 177--198.
+
+\bibitem{Simons}
+J.~Simons, \emph{Minimal varieties in Riemannian manifolds},
+Ann. of Math. (2) \textbf{88} (1968), 62--105.
+
+\bibitem{Yu}
+Y.~Yu, \emph{Chern's conjecture is true in dimension four: Every closed
+minimal hypersurface of $S^5$ with constant $S$ is isoparametric},
+preprint, \href{https://aixiv.online/abs/2612.02237}{aiXiv:2612.02237},
+2026.
+\end{thebibliography}
+\end{document}
