@@ -1,6 +1,6 @@
 # The second gap for closed minimal hypersurfaces in the unit sphere
 
-This is a research manuscript with an explicit integer certificate. It has not been externally peer reviewed or formalized in a proof assistant. No author names or affiliations have been supplied.
+This is a research manuscript with an explicit integer certificate. It has not been externally peer reviewed or formalized in a proof assistant. The author is Ye Zhu, School of Mathematical Sciences, Zhejiang University, Hangzhou 310058, China (ye.zhu@zju.edu.cn).
 
 ## Reading the argument
 
